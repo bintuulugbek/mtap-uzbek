@@ -8,7 +8,7 @@ Multi-task transformer models that jointly predict topic, author gender, and pub
 
 16,154 news articles (~8M words) scraped from [Kun.uz](https://kun.uz), written by 63 authors. Topic (17 → 7 merged categories), gender (inferred from surname endings, heavily imbalanced), and publication year (2021–2025) are derived from metadata. 85/15 split, stratified by gender.
 
-<img src="images/label_distribution.png" alt="Label distribution across gender, year, and topic" width="65%">
+<img src="images/label_distribution.png" alt="Label distribution across gender, year, and topic" width="40%">
 
 The dataset itself isn't public yet (a cleaned/extended release is planned); `kunuz_scraping.py` in this repo is a private placeholder, not the actual scraper.
 
@@ -25,7 +25,7 @@ The dataset itself isn't public yet (a cleaned/extended release is planned); `ku
 
 ## Results
 
-<img src="images/results_table.png" alt="Accuracy and F1 for all baselines and MTL variants" width="65%">
+<img src="images/results_table.png" alt="Accuracy and F1 for all baselines and MTL variants" width="40%">
 
 Transformer variants beat classical and LSTM baselines on every task. Gender hits high accuracy but a capped macro-F1 (~0.77) from class imbalance. Dropping gender from the multitask mix gives the best year score — its imbalance seems to introduce interference rather than useful shared signal. Cross-attention gives a small, consistent edge on topic; layer-wise aggregation doesn't help.
 
